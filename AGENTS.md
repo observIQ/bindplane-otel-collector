@@ -36,6 +36,7 @@ trailer by default; please disable or strip it before committing.
 ### Build Commands
 - `make agent` - Build the collector via the OTel Collector Builder, using `manifests/observIQ/manifest.yaml` as the source of truth for components. Overwrites the ocb-generated `main.go` with `cmd/collector/main.go` so the managed/standalone runtime is wired in. Requires `builder` (`make install-ocb`; version pinned via `OCB_VERSION` in the Makefile).
 - `make verify-manifest` - CI gate: regenerates sources from the manifest and compiles them. Fails if the manifest references unresolvable modules or has version drift. Cheap to run on every PR.
+- `make verify-go-runtime` - CI gate: compares the Go runtime fingerprint (toolchain, generated main module `go` version, `DefaultGODEBUG`) of the binary built by `make verify-manifest` (or `make verify-manifest-aix`) with `go-runtime-baseline.txt`. When it fails, follow "Changing the Go version" in `docs/development.md`; `make update-go-runtime-baseline` rewrites the baseline.
 - `make agent-clean` - Wipe the ocb-generated `./build/` tree.
 - `make updater` - Build just the updater binary for current OS/architecture
 - `make build-binaries` - Build both collector and updater for current OS/architecture (default target)
@@ -103,7 +104,7 @@ Custom Bindplane components (receivers, processors, exporters, and extensions) l
 
 The project uses a Makefile-based build system with:
 - **`make agent` runs ocb** against `manifests/observIQ/manifest.yaml`, overlays `cmd/collector/main.go`, and compiles. Build tags: `embed_library` (see `AGENT_BUILD_TAGS` in the Makefile).
-- `make verify-manifest` is the CI gate for manifest correctness — regenerate sources + compile to `/dev/null`.
+- `make verify-manifest` is the CI gate for manifest correctness — regenerate sources + compile. The binary is kept in the build directory as `verify-collector` for `make verify-go-runtime`.
 - There's no top-level `go.mod`. ocb generates a per-build `go.mod` inside `./build/`.
 - Multi-platform cross-compilation support
 - Separate binaries for collector and updater
