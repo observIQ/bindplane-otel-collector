@@ -153,7 +153,7 @@ A manual check for a Go minor version change. Build the same commit with the old
 
 ### GODEBUG settings gated by the go.mod version
 
-Settings whose default changes with the main module's `go` line. Below the listed version the old behavior applies. Source: the `Changed:` entries of the `internal/godebugs` tables of the Go 1.26.10 and 1.27.4 toolchains (which include the 1.25 entries). Some settings are marked opaque in the table and have no runtime metric.
+Settings whose default changes with the main module's `go` line. Below the listed version the old behavior applies. Source: the `Changed:` entries of the `internal/godebugs` tables of the Go 1.26.11 and 1.27.4 toolchains (which include the 1.25 entries). Some settings are marked opaque in the table and have no runtime metric.
 
 | Go | Settings |
 |---|---|
