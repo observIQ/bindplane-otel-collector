@@ -21,10 +21,10 @@
 #   observiq-otel-collector-<version>-artifacts-windows.tar.gz  Windows only
 #   observiq-otel-collector-<version>-artifacts-aix.tar.gz      AIX only
 #
-# Bindplane merges per-platform bundles uploaded for the same version, so each
-# bundle is self-contained: it carries every artifact for its platforms, the
-# full SHA256SUMS file, and gpg-keys.tar.gz. Verify a bundle's contents with
-# `sha256sum -c --ignore-missing`.
+# Bindplane merges per-platform bundles uploaded for the
+# same version, so each bundle is self-contained: it carries every artifact for
+# its platforms, the full SHA256SUMS file, and gpg-keys.tar.gz. Verify a
+# per-platform bundle's contents with `sha256sum -c --ignore-missing`.
 #
 # Usage: create-artifact-bundles.sh <version>
 #
