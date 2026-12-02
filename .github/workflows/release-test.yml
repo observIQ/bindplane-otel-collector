@@ -161,13 +161,6 @@ jobs:
             du -sh "$dir"
           done
 
-      - name: Upload build artifacts
-        uses: actions/upload-artifact@v7
-        with:
-          name: observiq-otel-collector-${{ github.event.inputs.version }}-artifacts.tar.gz
-          path: observiq-otel-collector-${{ github.event.inputs.version }}-artifacts.tar.gz
-          retention-days: 1
-
       - name: Upload Linux build artifacts
         uses: actions/upload-artifact@v7
         with:
@@ -359,22 +352,22 @@ jobs:
           retention-days: 1
 
   # The rehearsal runs goreleaser with --skip=publish, so there is no GitHub
-  # release to read. Verify the artifact bundle the release-test job uploads.
+  # release to read. Verify the Windows bundle the release-test job uploads.
   verify-windows-release:
     needs: [release-test]
     runs-on: windows-2022
     steps:
       - name: Checkout Sources
         uses: actions/checkout@v4
-      - name: Download Artifact Bundle
+      - name: Download Windows Artifact Bundle
         uses: actions/download-artifact@v8
         with:
-          name: observiq-otel-collector-${{ inputs.version }}-artifacts.tar.gz
+          name: observiq-otel-collector-${{ inputs.version }}-artifacts-windows.tar.gz
           path: bundle
-      - name: Unpack Artifact Bundle
+      - name: Unpack Windows Artifact Bundle
         run: |
           mkdir artifacts
-          tar -xzvf "bundle/observiq-otel-collector-$env:VERSION-artifacts.tar.gz" -C artifacts
+          tar -xzvf "bundle/observiq-otel-collector-$env:VERSION-artifacts-windows.tar.gz" -C artifacts
         shell: pwsh
         env:
           VERSION: ${{ inputs.version }}

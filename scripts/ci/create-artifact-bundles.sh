@@ -16,14 +16,12 @@
 # Bundles the release artifacts into tarballs that get attached to the release.
 #
 # Produces, in the current directory:
-#   observiq-otel-collector-<version>-artifacts.tar.gz          every artifact
 #   observiq-otel-collector-<version>-artifacts-linux.tar.gz    Linux only
 #   observiq-otel-collector-<version>-artifacts-darwin.tar.gz   macOS only
 #   observiq-otel-collector-<version>-artifacts-windows.tar.gz  Windows only
 #   observiq-otel-collector-<version>-artifacts-aix.tar.gz      AIX only
 #
-# The all-platform bundle is kept until consumers have moved to the
-# per-platform bundles. Bindplane merges per-platform bundles uploaded for the
+# Bindplane merges per-platform bundles uploaded for the
 # same version, so each bundle is self-contained: it carries every artifact for
 # its platforms, the full SHA256SUMS file, and gpg-keys.tar.gz. Verify a
 # per-platform bundle's contents with `sha256sum -c --ignore-missing`.
@@ -62,20 +60,6 @@ common=(
   ./release_deps/gpg-keys.tar.gz
   ./dist/*SHA256SUMS
 )
-
-# This generic tarball is deprecated. It has been replaced with the 
-# per-platform tarballs bellow. Remove this once the size has grown
-# to exceed 2GB - the GitHub limit for a single release artifact.
-bundle artifacts \
-  "${common[@]}" \
-  ./scripts/install/*.sh \
-  ./scripts/install/*.ps1 \
-  ./observiq-otel-collector.msi \
-  ./observiq-otel-collector-arm64.msi \
-  ./dist/*tar.gz \
-  ./dist/*.zip \
-  ./dist/*.rpm \
-  ./dist/*.deb
 
 bundle artifacts-linux \
   "${common[@]}" \

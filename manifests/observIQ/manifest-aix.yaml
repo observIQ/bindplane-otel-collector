@@ -78,7 +78,7 @@ processors:
   - gomod: github.com/dynatrace/dynatrace-bindplane-otel-contrib/processor/throughputmeasurementprocessor v1.5.0
   - gomod: github.com/dynatrace/dynatrace-bindplane-otel-contrib/processor/topologyprocessor v1.5.0
   # Bindplane snapshot processor — its own internal go.mod, local replace below.
-  - gomod: github.com/observiq/bindplane-otel-collector/internal/processor/snapshotprocessor v1.114.0
+  - gomod: github.com/observiq/bindplane-otel-collector/internal/processor/snapshotprocessor v1.114.1
 
 receivers:
   - gomod: go.opentelemetry.io/collector/receiver/nopreceiver v0.166.0
