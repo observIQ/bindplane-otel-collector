@@ -3,7 +3,7 @@ module github.com/observiq/bindplane-otel-collector/cmd/collector
 go 1.26.11
 
 require (
-	github.com/dynatrace/dynatrace-bindplane-otel-collector/extension/opampconnectionextension v1.5.1
+	github.com/dynatrace/dynatrace-bindplane-otel-collector/extension/opampconnectionextension v1.6.0
 	github.com/open-telemetry/opamp-go v0.25.0
 	github.com/spf13/pflag v1.1.0
 	github.com/stretchr/testify v1.12.1
@@ -15,11 +15,11 @@ require (
 	github.com/cenkalti/backoff/v4 v4.3.0 // indirect
 	github.com/cenkalti/backoff/v7 v7.0.3 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
-	github.com/dynatrace/dynatrace-bindplane-otel-collector/pkg/report v1.5.1 // indirect
-	github.com/dynatrace/dynatrace-bindplane-otel-contrib/pkg/measurements v1.5.0 // indirect
-	github.com/dynatrace/dynatrace-bindplane-otel-contrib/pkg/osinfo v1.5.0 // indirect
-	github.com/dynatrace/dynatrace-bindplane-otel-contrib/pkg/snapshot v1.5.0 // indirect
-	github.com/dynatrace/dynatrace-bindplane-otel-contrib/processor/topologyprocessor v1.5.0 // indirect
+	github.com/dynatrace/dynatrace-bindplane-otel-collector/pkg/report v1.6.0 // indirect
+	github.com/dynatrace/dynatrace-bindplane-otel-contrib/pkg/measurements v1.6.0 // indirect
+	github.com/dynatrace/dynatrace-bindplane-otel-contrib/pkg/osinfo v1.6.0 // indirect
+	github.com/dynatrace/dynatrace-bindplane-otel-contrib/pkg/snapshot v1.6.0 // indirect
+	github.com/dynatrace/dynatrace-bindplane-otel-contrib/processor/topologyprocessor v1.6.0 // indirect
 	github.com/ebitengine/purego v0.11.3 // indirect
 	github.com/elastic/proxy-connect-dialer-go v0.1.1 // indirect
 	github.com/go-logr/logr v1.4.4 // indirect
@@ -45,8 +45,8 @@ require (
 	github.com/modern-go/reflect2 v1.0.3-0.20250322232337-35a7c28c31ee // indirect
 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
 	github.com/oklog/ulid/v2 v2.1.2 // indirect
-	github.com/open-telemetry/opentelemetry-collector-contrib/confmap/provider/aesprovider v0.166.0 // indirect
-	github.com/open-telemetry/opentelemetry-collector-contrib/extension/opampcustommessages v0.166.0 // indirect
+	github.com/open-telemetry/opentelemetry-collector-contrib/confmap/provider/aesprovider v0.167.0 // indirect
+	github.com/open-telemetry/opentelemetry-collector-contrib/extension/opampcustommessages v0.167.0 // indirect
 	github.com/pandatix/go-abnf v0.5.5 // indirect
 	github.com/power-devops/perfstat v0.0.0-20260916203055-22a1a467d9f0 // indirect
 	github.com/prometheus/client_golang v1.25.0 // indirect
@@ -67,10 +67,10 @@ require (
 	go.opentelemetry.io/collector/config/configopaque v1.73.0 // indirect
 	go.opentelemetry.io/collector/config/configtelemetry v0.167.0 // indirect
 	go.opentelemetry.io/collector/confmap v1.73.0 // indirect
-	go.opentelemetry.io/collector/confmap/provider/envprovider v1.72.0 // indirect
+	go.opentelemetry.io/collector/confmap/provider/envprovider v1.73.0 // indirect
 	go.opentelemetry.io/collector/confmap/provider/fileprovider v1.73.0 // indirect
-	go.opentelemetry.io/collector/confmap/provider/httpsprovider v1.72.0 // indirect
-	go.opentelemetry.io/collector/confmap/provider/yamlprovider v1.72.0 // indirect
+	go.opentelemetry.io/collector/confmap/provider/httpsprovider v1.73.0 // indirect
+	go.opentelemetry.io/collector/confmap/provider/yamlprovider v1.73.0 // indirect
 	go.opentelemetry.io/collector/confmap/xconfmap v0.167.0 // indirect
 	go.opentelemetry.io/collector/connector v0.167.0 // indirect
 	go.opentelemetry.io/collector/connector/connectortest v0.167.0 // indirect
@@ -96,7 +96,7 @@ require (
 	go.opentelemetry.io/collector/pipeline v1.73.0 // indirect
 	go.opentelemetry.io/collector/pipeline/xpipeline v0.167.0 // indirect
 	go.opentelemetry.io/collector/processor v1.73.0 // indirect
-	go.opentelemetry.io/collector/processor/processorhelper v0.166.0 // indirect
+	go.opentelemetry.io/collector/processor/processorhelper v0.167.0 // indirect
 	go.opentelemetry.io/collector/processor/processortest v0.167.0 // indirect
 	go.opentelemetry.io/collector/processor/xprocessor v0.167.0 // indirect
 	go.opentelemetry.io/collector/receiver v1.73.0 // indirect
@@ -131,7 +131,7 @@ require (
 	go.yaml.in/yaml/v4 v4.0.0 // indirect
 	golang.org/x/exp v0.0.0-20261204235906-32bfc6760be1 // indirect
 	golang.org/x/net v0.64.0 // indirect
-	golang.org/x/sys v0.50.0 // indirect
+	golang.org/x/sys v0.51.0 // indirect
 	golang.org/x/text v0.44.0 // indirect
 	gonum.org/v1/gonum v0.17.0 // indirect
 	google.golang.org/genproto/googleapis/api v0.0.0-20261202194610-22e8acf14972 // indirect

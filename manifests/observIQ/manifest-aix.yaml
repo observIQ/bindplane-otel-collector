@@ -30,7 +30,7 @@ extensions:
   # (collector lifecycle, OpAMP client, packagestate, report manager),
   # consumed from the Dynatrace distro. cmd/collector/main.go calls its
   # runtime.Run; the Makefile stamps BDOT identity into it via -X.
-  - gomod: github.com/dynatrace/dynatrace-bindplane-otel-collector/extension/opampconnectionextension v1.5.1
+  - gomod: github.com/dynatrace/dynatrace-bindplane-otel-collector/extension/opampconnectionextension v1.6.0
 
 exporters:
   - gomod: go.opentelemetry.io/collector/exporter/debugexporter v0.167.0
