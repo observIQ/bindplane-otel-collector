@@ -1,0 +1,54 @@
+# Use this template to add a changelog entry. Run "make chlog-validate" to check it.
+# In Claude Code, ask to "add a changelog entry" and the changelog-entry skill fills this in.
+# "make chlog-preview" shows the text as it will appear in the public changelog.
+
+# Who can see this change:
+#   [self-hosted, cloud]: all customers
+#   [cloud]: Cloud customers only
+#   [self-hosted]: self-hosted customers only
+#   []: nobody, the change is internal
+# Behind a feature flag? Add the entry when customers can use the feature. For Cloud, open a PR
+# with only the entry when the flag is turned on in PostHog. For self-hosted, add it in the PR
+# that changes the flag default or removes the flag.
+change_logs: []
+
+# The changelog section:
+#   new_component: New features
+#   enhancement: Improvements
+#   bug_fix: Bug fixes
+#   breaking: Breaking changes
+#   deprecation: Deprecations
+change_type:
+
+# The feature name that a customer knows. It shows in bold before the note.
+# For example: Rollouts, or Google Cloud Pub/Sub destination.
+# Use "Security" for a security fix. It goes to the Security section with no bold title.
+# Until the feature is GA, add its release stage after the name, for example
+# "Network Check source (Preview)" or "Network Check source (Early Access)".
+# Preview is a new_component entry. The move to Early Access and the move to GA are
+# enhancement entries. A GA entry has no stage and says "Now generally available."
+component:
+
+# One to three sentences for the customer, in present tense. Tell what changed for them.
+# Include limits, for example "Requires Collector v1.89.0 or newer."
+# For a Preview feature, tell customers how to ask for access.
+# You can add a docs link, for example [Rollouts](https://docs.bindplane.com/...).
+# Put the text in quotes ("") if it contains ": " or starts with a backtick (`).
+note:
+
+# The number of this pull request. chloggen calls the field "issues", but we do not use
+# GitHub issues. Open the PR as a draft first if you need the number.
+# It does not show in the changelog.
+issues: []
+
+# The Jira work item for this change, for example BP-1234. CI fails an entry without one.
+# chloggen ignores this field. It does not show in the changelog.
+jira:
+
+# (Optional) true for a change that product marketing should promote, for example with a
+# landing page or a short video. Product can also set it during review.
+# chloggen ignores this field. It does not show in the changelog.
+highlight:
+
+# (Optional) Nested bullets to show under the note. Use "|-" and start each line with "* ".
+subtext:
