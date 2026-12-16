@@ -30,6 +30,7 @@ Below is a list of supported receivers with links to their documentation pages.
 | collectd write_http Plugin JSON Receiver   | [collectdreceiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/receiver/collectdreceiver/README.md)                             |
 | Datadog Receiver                           | [datadogreceiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/receiver/datadogreceiver/README.md)                               |
 | Docker Stats Receiver                      | [dockerstatsreceiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/receiver/dockerstatsreceiver/README.md)                       |
+| Dynatrace Edge Processing Receiver         | [dtedgeprocessingreceiver](https://github.com/dynatrace/dynatrace-bindplane-otel-contrib/blob/v1.6.0/receiver/dtedgeprocessingreceiver/README.md) |
 | Elasticsearch Receiver                     | [elasticsearchreceiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/receiver/elasticsearchreceiver/README.md)                   |
 | File Log Receiver                          | [filelogreceiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/receiver/filelogreceiver/README.md)                               |
 | File Stats Receiver                        | [filestatsreceiver](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.167.0/receiver/filestatsreceiver/README.md)                           |
