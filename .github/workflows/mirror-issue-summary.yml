@@ -126,7 +126,7 @@ jobs:
           # team-developers
           payload: |
             {
-              "channel": "C09TSTBJEKZ",
+              "channel": "C019UAANDLZ",
               "text": ${{ toJSON(steps.summary.outputs.text) }},
               "unfurl_links": false
             }
