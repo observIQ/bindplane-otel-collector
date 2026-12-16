@@ -72,7 +72,7 @@ exporters:
   - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/exporter/sumologicexporter v0.167.0
   - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/exporter/syslogexporter v0.167.0
   - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/exporter/zipkinexporter v0.167.0
-  - gomod: github.com/honeycombio/enhance-indexing-s3-exporter/enhanceindexings3exporter v0.0.35
+  - gomod: github.com/honeycombio/enhance-indexing-s3-exporter/enhanceindexings3exporter v0.0.34
   - gomod: github.com/dynatrace/dynatrace-bindplane-otel-contrib/exporter/awssecuritylakeexporter v1.6.0
   - gomod: github.com/dynatrace/dynatrace-bindplane-otel-contrib/exporter/azureblobexporter v1.6.0
   - gomod: github.com/dynatrace/dynatrace-bindplane-otel-contrib/exporter/azureloganalyticsexporter v1.6.0
