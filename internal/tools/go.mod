@@ -11,7 +11,7 @@ require (
 	github.com/vektra/mockery/v2 v2.53.0
 	go.opentelemetry.io/collector/cmd/mdatagen v0.167.0
 	golang.org/x/tools v0.54.0
-	golang.org/x/vuln v1.10.0
+	golang.org/x/vuln v1.11.0
 	gotest.tools/gotestsum v1.12.3
 )
 
