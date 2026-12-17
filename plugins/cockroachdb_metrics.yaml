@@ -118,16 +118,13 @@ template: |
   processors:
     filter/cockroachdb:
       # Filter out prometheus scraping meta-metrics.
-      metrics:
-        exclude:
-          match_type: strict
-          metric_names:
-            - scrape_samples_post_metric_relabeling
-            - scrape_series_added
-            - scrape_duration_seconds
-            - scrape_duration
-            - scrape_samples_scraped
-            - up
+      metric_conditions:
+        - metric.name == "scrape_samples_post_metric_relabeling"
+        - metric.name == "scrape_series_added"
+        - metric.name == "scrape_duration_seconds"
+        - metric.name == "scrape_duration"
+        - metric.name == "scrape_samples_scraped"
+        - metric.name == "up"
 
     metrics_transform/cockroachdb:
       transforms:
@@ -246,11 +243,13 @@ template: |
         - include: ^capacity_(?P<state>used|reserved|available)$$
           match_type: regexp
           action: combine
+          aggregation_type: sum
           new_name: "crdb.capacity.usage"
         # Combine several dml query counts into one
         - include: ^sql_(?P<command>insert|delete|update|select)_count$$
           match_type: regexp
           action: combine
+          aggregation_type: sum
           new_name: "crdb.sql.dml.query.count"
 
     transform/cockroachdb:

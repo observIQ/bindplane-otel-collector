@@ -52,6 +52,7 @@ EOF
 # the STABLE_CONTRIB_MODULES list in update-otel.sh (with the module prefix stripped).
 read -r -d '' STABLE_CONTRIB_PATHS << EOF
 processor/k8sattributesprocessor
+processor/transformprocessor
 EOF
 
 for doc in $DOC_FILES
