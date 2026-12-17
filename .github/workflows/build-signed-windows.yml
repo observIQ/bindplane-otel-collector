@@ -201,7 +201,7 @@ jobs:
         run: |
           curl -f -L --retry 3 --retry-delay 5 --retry-connrefused -o go-msi.exe https://github.com/observIQ/go-msi/releases/download/v2.3.0/go-msi.exe
           curl -f -L --retry 3 --retry-delay 5 --retry-connrefused -o wix314-binaries.zip https://github.com/wixtoolset/wix3/releases/download/wix314rtm/wix314-binaries.zip
-          unzip wix314-binaries.zip
+          Expand-Archive -Path wix314-binaries.zip -DestinationPath .
         working-directory: C:/build
       - name: Build MSI
         run: go-msi.exe make -m ${{ matrix.msi_name }} --version ${{ inputs.version }} --arch ${{ matrix.msi_arch }}
