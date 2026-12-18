@@ -1,7 +1,0 @@
-change_logs: []
-change_type: enhancement
-component: Build
-note: Remove the -X ldflags that stamped the dynatrace-bindplane-otel-contrib pkg/version package. The collector version, commit and build date come only from main.version, main.gitHash and main.date.
-issues: [3826]
-jira: BP-1667
-subtext:
