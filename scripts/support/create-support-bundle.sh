@@ -277,7 +277,7 @@ os_arch_check() {
       arch=arm64
       succeeded
       ;;
-    s390x)
+    ppc64|ppc64le|s390x|arm|armv6l|armv7l)
       succeeded
       ;;
     *)
