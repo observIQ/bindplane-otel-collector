@@ -20,7 +20,7 @@ make_stubs() {
   bin=$1 state=$2 os=$3
   mkdir -p "$bin" "$state"
   stub() { printf '#!/bin/sh\nSTATE=%s\n%s\n' "$state" "$2" > "$bin/$1"; chmod +x "$bin/$1"; }
-  stub uname "case \"\$1\" in -p) echo powerpc ;; -m) echo x86_64 ;; *) echo $os ;; esac"
+  stub uname "case \"\$1\" in -p) echo powerpc ;; -m) echo \${UNAME_M:-x86_64} ;; *) echo $os ;; esac"
   stub bootinfo 'echo 64'
   stub id 'case "$1" in -un) echo root ;; -u) echo 0 ;; esac'
   stub oslevel 'echo 7300-04-00-2546'
