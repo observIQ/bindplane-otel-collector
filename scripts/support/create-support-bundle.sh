@@ -277,6 +277,9 @@ os_arch_check() {
       arch=arm64
       succeeded
       ;;
+    s390x)
+      succeeded
+      ;;
     *)
       failed
       error_exit "$LINENO" "The operating system architecture $(fg_yellow "$arch") is not supported by this script."

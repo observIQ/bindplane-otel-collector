@@ -76,7 +76,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p tmp release_deps/supervisor_bin
-          for ARCH in amd64 arm64; do
+          for ARCH in amd64 arm64 s390x; do
             ARCHIVE="bindplane-otel-collector-v${VERSION_NO_V}-linux-${ARCH}.tar.gz"
             gsutil cp "gs://bdot-release/v${VERSION_NO_V}/${ARCHIVE}" "tmp/${ARCHIVE}"
             mkdir -p "tmp/extracted_${ARCH}"

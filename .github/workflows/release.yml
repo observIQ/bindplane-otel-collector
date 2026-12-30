@@ -241,6 +241,22 @@ jobs:
             --location us-central1 \
             --source dist/bindplane-otel-collector_${{ github.ref_name }}_linux_ppc64le.rpm
 
+      - name: Upload Bindplane Linux S390X Deb Package
+        run: |
+          gcloud \
+            --project bindplane-repository \
+            artifacts apt upload stable-deb \
+            --location us-central1 \
+            --source dist/bindplane-otel-collector_${{ github.ref_name }}_linux_s390x.deb
+
+      - name: Upload Bindplane Linux S390X RPM Package
+        run: |
+          gcloud \
+            --project bindplane-repository \
+            artifacts yum upload stable-rpm \
+            --location us-central1 \
+            --source dist/bindplane-otel-collector_${{ github.ref_name }}_linux_s390x.rpm
+
       - name: Upload Bindplane Linux PPC64 Deb Package
         run: |
           gcloud \
