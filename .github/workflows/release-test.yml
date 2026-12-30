@@ -264,6 +264,22 @@ jobs:
             --location us-central1 \
             --source dist/observiq-otel-collector_${{ env.VERSION }}_linux_ppc64le.rpm
 
+      - name: Upload Bindplane Linux S390X Deb Package
+        run: |
+          gcloud \
+            --project bindplane-repository \
+            artifacts apt upload devel-deb \
+            --location us-central1 \
+            --source dist/observiq-otel-collector_${{ env.VERSION }}_linux_s390x.deb
+
+      - name: Upload Bindplane Linux S390X RPM Package
+        run: |
+          gcloud \
+            --project bindplane-repository \
+            artifacts yum upload devel-rpm \
+            --location us-central1 \
+            --source dist/observiq-otel-collector_${{ env.VERSION }}_linux_s390x.rpm
+
       - name: Upload Bindplane Linux PPC64 Deb Package
         run: |
           gcloud \

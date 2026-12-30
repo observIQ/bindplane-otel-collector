@@ -40,7 +40,7 @@ jobs:
         run: |
           mkdir -p tmp
           VERSION=${{ github.event.inputs.version }}
-          for ARCH in amd64 arm64 ppc64le; do
+          for ARCH in amd64 arm64 ppc64le s390x; do
             ARCHIVE="observiq-otel-collector-${VERSION}-linux-${ARCH}.tar.gz"
             gsutil cp "gs://bdot-release/${VERSION}/${ARCHIVE}" tmp/
             mkdir -p "tmp/${ARCH}"
