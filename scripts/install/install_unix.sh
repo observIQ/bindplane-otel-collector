@@ -525,6 +525,9 @@ set_os_arch() {
   ppc64le)
     os_arch="ppc64le"
     ;;
+  s390x)
+    os_arch="s390x"
+    ;;
   powerpc)
     # Only 64-bit AIX powerpc maps to ppc64; otherwise leave os_arch as
     # "powerpc" and let os_arch_check reject it.
@@ -874,7 +877,7 @@ os_check() {
 os_arch_check() {
   info "Checking for valid operating system architecture..."
   case "$os_arch" in
-  amd64 | arm64 | ppc64 | ppc64le | arm)
+  amd64 | arm64 | ppc64 | ppc64le | s390x | arm)
     succeeded
     ;;
   powerpc)

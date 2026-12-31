@@ -34,17 +34,22 @@ builds:
       - arm64
       - ppc64
       - ppc64le
+      - s390x
     ignore:
       - goos: darwin
         goarch: ppc64
       - goos: darwin
         goarch: ppc64le
+      - goos: darwin
+        goarch: s390x
       - goos: windows
         goarch: arm
       - goos: windows
         goarch: ppc64
       - goos: windows
         goarch: ppc64le
+      - goos: windows
+        goarch: s390x
     prebuilt:
       path: tmp/collector_{{ .Os }}_{{ .Arch }}{{ .Ext }}
   - id: supervisor
@@ -59,17 +64,22 @@ builds:
       - arm64
       - ppc64
       - ppc64le
+      - s390x
     ignore:
       - goos: darwin
         goarch: ppc64
       - goos: darwin
         goarch: ppc64le
+      - goos: darwin
+        goarch: s390x
       - goos: windows
         goarch: arm
       - goos: windows
         goarch: ppc64
       - goos: windows
         goarch: ppc64le
+      - goos: windows
+        goarch: s390x
     prebuilt:
       path: release_deps/supervisor_bin/opampsupervisor_{{ .Os }}_{{ .Arch }}{{ .Ext }}
 

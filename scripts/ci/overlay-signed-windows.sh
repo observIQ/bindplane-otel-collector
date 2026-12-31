@@ -80,7 +80,7 @@ fi
 # <outdir> (the OUTDIR make build-all writes to), the supervisor from
 # release_deps/supervisor_bin where release-prep stages it. Copying both into
 # <outdir> silently leaves the packaged supervisor unsigned (BPOP-5780). Windows
-# is built for amd64 and arm64 only; arm/ppc64/ppc64le are ignored.
+# is built for amd64 and arm64 only; arm/ppc64/ppc64le/s390x are ignored.
 supervisor_dir="release_deps/supervisor_bin"
 # "<source name>:<destination dir>"
 binaries=(

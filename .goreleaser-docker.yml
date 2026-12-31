@@ -40,6 +40,7 @@ builds:
     goarch:
       - amd64
       - arm64
+      - s390x
     prebuilt:
       path: tmp/collector_{{ .Os }}_{{ .Arch }}
   - id: supervisor
@@ -50,6 +51,7 @@ builds:
     goarch:
       - amd64
       - arm64
+      - s390x
     prebuilt:
       path: release_deps/supervisor_bin/opampsupervisor_{{ .Os }}_{{ .Arch }}
   # Unlike the collector (built by ocb/make and imported prebuilt),
@@ -67,6 +69,7 @@ builds:
       - amd64
       - arm64
       - ppc64le
+      - s390x
 
 # https://goreleaser.com/customization/dockers_v2/
 # dockers_v2 produces a multi-arch manifest natively, so no separate
@@ -88,6 +91,7 @@ dockers_v2:
     platforms:
       - linux/amd64
       - linux/arm64
+      - linux/s390x
     labels:
       created: "{{ .Date }}"
       title: "{{ .ProjectName }}"
@@ -114,6 +118,7 @@ dockers_v2:
     platforms:
       - linux/amd64
       - linux/arm64
+      - linux/s390x
     labels:
       created: "{{ .Date }}"
       title: "{{ .ProjectName }}"

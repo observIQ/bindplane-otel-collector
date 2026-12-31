@@ -75,7 +75,7 @@ else
     SUPERVISOR_VERSION="v0.162.0"
     echo "Cloning upstream supervisor repo at $SUPERVISOR_VERSION"
     SUPERVISOR_REPO="https://github.com/open-telemetry/opentelemetry-collector-contrib.git"
-    PLATFORMS=("linux/amd64" "linux/arm64" "linux/ppc64" "linux/ppc64le" "darwin/amd64" "darwin/arm64" "windows/amd64" "windows/arm64")
+    PLATFORMS=("linux/amd64" "linux/arm64" "linux/ppc64" "linux/ppc64le" "linux/s390x" "darwin/amd64" "darwin/arm64" "windows/amd64" "windows/arm64")
 
     mkdir "$DOWNLOAD_DIR/opentelemetry-collector-contrib"
     cd $DOWNLOAD_DIR/opentelemetry-collector-contrib

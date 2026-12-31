@@ -90,7 +90,7 @@ build-all: build-linux build-unix build-windows
 build-all-non-aix: build-linux build-darwin build-windows
 
 .PHONY: build-linux
-build-linux: build-linux-amd64 build-linux-arm64 build-linux-ppc64 build-linux-ppc64le
+build-linux: build-linux-amd64 build-linux-arm64 build-linux-ppc64 build-linux-ppc64le build-linux-s390x
 
 .PHONY: build-unix
 build-unix: build-darwin build-aix
@@ -111,6 +111,10 @@ build-linux-ppc64:
 .PHONY: build-linux-ppc64le
 build-linux-ppc64le:
 	CGO_ENABLED=0 GOOS=linux GOARCH=ppc64le $(MAKE) collector
+
+.PHONY: build-linux-s390x
+build-linux-s390x:
+	CGO_ENABLED=0 GOOS=linux GOARCH=s390x $(MAKE) collector
 
 .PHONY: build-linux-amd64
 build-linux-amd64:
@@ -446,6 +450,7 @@ release-containers-test:
 	$(MAKE) release-prep CURR_VERSION=$(VERSION)
 	$(MAKE) build-linux-amd64 OUTDIR=tmp
 	$(MAKE) build-linux-arm64 OUTDIR=tmp
+	$(MAKE) build-linux-s390x OUTDIR=tmp
 	GORELEASER_CURRENT_TAG=$(SNAPSHOT_TAG) goreleaser release --parallelism 4 --timeout $(GORELEASER_TIMEOUT) --skip=publish --skip=validate --skip=sign --clean --snapshot --config .goreleaser-docker.yml
 
 build-single:
