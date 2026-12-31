@@ -77,7 +77,7 @@ fi
 
 # Must match the windows targets goreleaser packages. See the collector and
 # updater builds in .goreleaser.yml: windows is built for amd64 and arm64, and
-# arm/ppc64/ppc64le are ignored.
+# arm/ppc64/ppc64le/s390x are ignored.
 binaries=(
   "collector_windows_amd64.exe"
   "collector_windows_arm64.exe"

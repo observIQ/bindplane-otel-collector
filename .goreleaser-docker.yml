@@ -18,6 +18,7 @@ builds:
       - amd64
       - arm64
       - ppc64le
+      - s390x
     prebuilt:
       path: tmp/collector_{{ .Os }}_{{ .Arch }}
   # Unlike the collector (built by ocb/make and imported prebuilt),
@@ -35,6 +36,7 @@ builds:
       - amd64
       - arm64
       - ppc64le
+      - s390x
 
 # Container images and manifests are the only intended output of this config.
 # Without the three stanzas below, goreleaser applies its defaults: a tar.gz per
@@ -131,6 +133,34 @@ dockers:
       - "--label=revision={{.FullCommit}}"
       - "--label=version={{.Version}}"
       - "--platform=linux/ppc64le"
+    extra_files:
+      - release_deps/VERSION.txt
+      - release_deps/plugins
+      - release_deps/config.yaml
+      - config/logging.stdout.yaml
+      - LICENSE
+  - id: scratch-s390x
+    goos: linux
+    goarch: s390x
+    retry:
+      attempts: 10
+      delay: 30s
+      max_delay: 1m
+    ids:
+      - collector
+      - container-init
+    image_templates:
+      - "observiq/bindplane-agent-s390x:{{ .Version }}-minimal"
+      - "ghcr.io/observiq/bindplane-agent-s390x:{{ .Version }}-minimal"
+      - "us-central1-docker.pkg.dev/observiq-containers/agent/bindplane-agent-s390x:{{ .Version }}-minimal"
+    dockerfile: ./docker/Dockerfile.scratch
+    use: buildx
+    build_flag_templates:
+      - "--label=created={{.Date}}"
+      - "--label=title={{.ProjectName}}"
+      - "--label=revision={{.FullCommit}}"
+      - "--label=version={{.Version}}"
+      - "--platform=linux/s390x"
     extra_files:
       - release_deps/VERSION.txt
       - release_deps/plugins
@@ -252,6 +282,44 @@ dockers:
       - release_deps/config.yaml
       - config/logging.stdout.yaml
       - LICENSE
+  - id: ubuntu-s390x
+    goos: linux
+    goarch: s390x
+    retry:
+      attempts: 10
+      delay: 30s
+      max_delay: 1m
+    ids:
+      - collector
+      - container-init
+    image_templates:
+      - "observiq/observiq-otel-collector-s390x:latest"
+      - "observiq/observiq-otel-collector-s390x:{{ .Version }}"
+      - "ghcr.io/observiq/observiq-otel-collector-s390x:latest"
+      - "ghcr.io/observiq/observiq-otel-collector-s390x:{{ .Version }}"
+      - "us-central1-docker.pkg.dev/observiq-containers/collector/observiq-otel-collector-s390x:latest"
+      - "us-central1-docker.pkg.dev/observiq-containers/collector/observiq-otel-collector-s390x:{{ .Version }}"
+      # Bindplane Agent Containers
+      - "observiq/bindplane-agent-s390x:latest"
+      - "observiq/bindplane-agent-s390x:{{ .Version }}"
+      - "ghcr.io/observiq/bindplane-agent-s390x:latest"
+      - "ghcr.io/observiq/bindplane-agent-s390x:{{ .Version }}"
+      - "us-central1-docker.pkg.dev/observiq-containers/agent/bindplane-agent-s390x:latest"
+      - "us-central1-docker.pkg.dev/observiq-containers/agent/bindplane-agent-s390x:{{ .Version }}"
+    dockerfile: ./docker/Dockerfile.ubuntu
+    use: buildx
+    build_flag_templates:
+      - "--label=created={{.Date}}"
+      - "--label=title={{.ProjectName}}"
+      - "--label=revision={{.FullCommit}}"
+      - "--label=version={{.Version}}"
+      - "--platform=linux/s390x"
+    extra_files:
+      - release_deps/VERSION.txt
+      - release_deps/plugins
+      - release_deps/config.yaml
+      - config/logging.stdout.yaml
+      - LICENSE
 
   - id: ubuntu-jmx-amd64
     goos: linux
@@ -359,54 +427,63 @@ docker_manifests:
       - "observiq/bindplane-agent-amd64:{{ .Version }}-minimal"
       - "observiq/bindplane-agent-arm64:{{ .Version }}-minimal"
       - "observiq/bindplane-agent-ppc64le:{{ .Version }}-minimal"
+      - "observiq/bindplane-agent-s390x:{{ .Version }}-minimal"
     skip_push: false
   - name_template: "ghcr.io/observiq/bindplane-agent:{{ .Version }}-minimal"
     image_templates:
       - "ghcr.io/observiq/bindplane-agent-amd64:{{ .Version }}-minimal"
       - "ghcr.io/observiq/bindplane-agent-arm64:{{ .Version }}-minimal"
       - "ghcr.io/observiq/bindplane-agent-ppc64le:{{ .Version }}-minimal"
+      - "ghcr.io/observiq/bindplane-agent-s390x:{{ .Version }}-minimal"
     skip_push: false
   - name_template: "us-central1-docker.pkg.dev/observiq-containers/agent/bindplane-agent:{{ .Version }}-minimal"
     image_templates:
       - "us-central1-docker.pkg.dev/observiq-containers/agent/bindplane-agent-amd64:{{ .Version }}-minimal"
       - "us-central1-docker.pkg.dev/observiq-containers/agent/bindplane-agent-arm64:{{ .Version }}-minimal"
       - "us-central1-docker.pkg.dev/observiq-containers/agent/bindplane-agent-ppc64le:{{ .Version }}-minimal"
+      - "us-central1-docker.pkg.dev/observiq-containers/agent/bindplane-agent-s390x:{{ .Version }}-minimal"
     skip_push: false
   - name_template: "observiq/observiq-otel-collector:latest"
     image_templates:
       - "observiq/observiq-otel-collector-amd64:latest"
       - "observiq/observiq-otel-collector-arm64:latest"
       - "observiq/observiq-otel-collector-ppc64le:latest"
+      - "observiq/observiq-otel-collector-s390x:latest"
     skip_push: false
   - name_template: "observiq/observiq-otel-collector:{{ .Version }}"
     image_templates:
       - "observiq/observiq-otel-collector-amd64:{{ .Version }}"
       - "observiq/observiq-otel-collector-arm64:{{ .Version }}"
       - "observiq/observiq-otel-collector-ppc64le:{{ .Version }}"
+      - "observiq/observiq-otel-collector-s390x:{{ .Version }}"
     skip_push: false
   - name_template: "ghcr.io/observiq/observiq-otel-collector:latest"
     image_templates:
       - "ghcr.io/observiq/observiq-otel-collector-amd64:latest"
       - "ghcr.io/observiq/observiq-otel-collector-arm64:latest"
       - "ghcr.io/observiq/observiq-otel-collector-ppc64le:latest"
+      - "ghcr.io/observiq/observiq-otel-collector-s390x:latest"
     skip_push: false
   - name_template: "ghcr.io/observiq/observiq-otel-collector:{{ .Version }}"
     image_templates:
       - "ghcr.io/observiq/observiq-otel-collector-amd64:{{ .Version }}"
       - "ghcr.io/observiq/observiq-otel-collector-arm64:{{ .Version }}"
       - "ghcr.io/observiq/observiq-otel-collector-ppc64le:{{ .Version }}"
+      - "ghcr.io/observiq/observiq-otel-collector-s390x:{{ .Version }}"
     skip_push: false
   - name_template: "us-central1-docker.pkg.dev/observiq-containers/collector/observiq-otel-collector:latest"
     image_templates:
       - "us-central1-docker.pkg.dev/observiq-containers/collector/observiq-otel-collector-amd64:latest"
       - "us-central1-docker.pkg.dev/observiq-containers/collector/observiq-otel-collector-arm64:latest"
       - "us-central1-docker.pkg.dev/observiq-containers/collector/observiq-otel-collector-ppc64le:latest"
+      - "us-central1-docker.pkg.dev/observiq-containers/collector/observiq-otel-collector-s390x:latest"
     skip_push: false
   - name_template: "us-central1-docker.pkg.dev/observiq-containers/collector/observiq-otel-collector:{{ .Version }}"
     image_templates:
       - "us-central1-docker.pkg.dev/observiq-containers/collector/observiq-otel-collector-amd64:{{ .Version }}"
       - "us-central1-docker.pkg.dev/observiq-containers/collector/observiq-otel-collector-arm64:{{ .Version }}"
       - "us-central1-docker.pkg.dev/observiq-containers/collector/observiq-otel-collector-ppc64le:{{ .Version }}"
+      - "us-central1-docker.pkg.dev/observiq-containers/collector/observiq-otel-collector-s390x:{{ .Version }}"
     skip_push: false
   # Bindplane Agent Manifests
   - name_template: "observiq/bindplane-agent:latest"
@@ -414,36 +491,42 @@ docker_manifests:
       - "observiq/bindplane-agent-amd64:latest"
       - "observiq/bindplane-agent-arm64:latest"
       - "observiq/bindplane-agent-ppc64le:latest"
+      - "observiq/bindplane-agent-s390x:latest"
     skip_push: false
   - name_template: "observiq/bindplane-agent:{{ .Version }}"
     image_templates:
       - "observiq/bindplane-agent-amd64:{{ .Version }}"
       - "observiq/bindplane-agent-arm64:{{ .Version }}"
       - "observiq/bindplane-agent-ppc64le:{{ .Version }}"
+      - "observiq/bindplane-agent-s390x:{{ .Version }}"
     skip_push: false
   - name_template: "ghcr.io/observiq/bindplane-agent:latest"
     image_templates:
       - "ghcr.io/observiq/bindplane-agent-amd64:latest"
       - "ghcr.io/observiq/bindplane-agent-arm64:latest"
       - "ghcr.io/observiq/bindplane-agent-ppc64le:latest"
+      - "ghcr.io/observiq/bindplane-agent-s390x:latest"
     skip_push: false
   - name_template: "ghcr.io/observiq/bindplane-agent:{{ .Version }}"
     image_templates:
       - "ghcr.io/observiq/bindplane-agent-amd64:{{ .Version }}"
       - "ghcr.io/observiq/bindplane-agent-arm64:{{ .Version }}"
       - "ghcr.io/observiq/bindplane-agent-ppc64le:{{ .Version }}"
+      - "ghcr.io/observiq/bindplane-agent-s390x:{{ .Version }}"
     skip_push: false
   - name_template: "us-central1-docker.pkg.dev/observiq-containers/agent/bindplane-agent:latest"
     image_templates:
       - "us-central1-docker.pkg.dev/observiq-containers/agent/bindplane-agent-amd64:latest"
       - "us-central1-docker.pkg.dev/observiq-containers/agent/bindplane-agent-arm64:latest"
       - "us-central1-docker.pkg.dev/observiq-containers/agent/bindplane-agent-ppc64le:latest"
+      - "us-central1-docker.pkg.dev/observiq-containers/agent/bindplane-agent-s390x:latest"
     skip_push: false
   - name_template: "us-central1-docker.pkg.dev/observiq-containers/agent/bindplane-agent:{{ .Version }}"
     image_templates:
       - "us-central1-docker.pkg.dev/observiq-containers/agent/bindplane-agent-amd64:{{ .Version }}"
       - "us-central1-docker.pkg.dev/observiq-containers/agent/bindplane-agent-arm64:{{ .Version }}"
       - "us-central1-docker.pkg.dev/observiq-containers/agent/bindplane-agent-ppc64le:{{ .Version }}"
+      - "us-central1-docker.pkg.dev/observiq-containers/agent/bindplane-agent-s390x:{{ .Version }}"
     skip_push: false
   # JMX Manifests
   - name_template: "observiq/observiq-otel-collector:{{ .Version }}-jmx"

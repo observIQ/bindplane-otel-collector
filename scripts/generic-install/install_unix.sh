@@ -137,6 +137,9 @@ set_os_arch() {
     ppc64le)
         os_arch="ppc64le"
         ;;
+    s390x)
+        os_arch="s390x"
+        ;;
     # armv6/32bit. These are what raspberry pi can return, which is the main reason we support 32-bit arm
     arm | armv6l | armv7l)
         os_arch="arm"

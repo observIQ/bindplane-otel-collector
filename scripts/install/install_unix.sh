@@ -540,6 +540,9 @@ set_os_arch()
     ppc64le)
       os_arch="ppc64le"
       ;;
+    s390x)
+      os_arch="s390x"
+      ;;
     # Only 64-bit AIX is supported
     powerpc)
       if [ "$OS_TYPE" = "AIX" ] && [ "$(bootinfo -y)" = "64" ]; then
@@ -861,7 +864,7 @@ os_arch_check()
   fi
   arch=$(uname -m)
   case "$arch" in 
-    x86_64|aarch64|ppc64|ppc64le|arm64|aarch64_be|armv8b|armv8l|arm|armv6l|armv7l)
+    x86_64|aarch64|ppc64|ppc64le|s390x|arm64|aarch64_be|armv8b|armv8l|arm|armv6l|armv7l)
       succeeded
       ;;
     *)
