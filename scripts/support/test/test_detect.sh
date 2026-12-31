@@ -57,6 +57,10 @@ arch_case() {
 
 arch_case x86_64  supported
 arch_case aarch64 supported
+arch_case ppc64le supported
+arch_case ppc64   supported
+arch_case armv6l  supported
+arch_case armv7l  supported
 arch_case s390x   supported
 arch_case riscv64 unsupported
 
