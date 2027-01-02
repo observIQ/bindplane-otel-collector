@@ -27,6 +27,7 @@ import (
 
 	"github.com/dynatrace/dynatrace-bindplane-otel-collector/pkg/report"
 	"github.com/dynatrace/dynatrace-bindplane-otel-contrib/pkg/snapshot"
+	"github.com/open-telemetry/opamp-go/client/types"
 	"github.com/open-telemetry/opamp-go/protobufs"
 	"github.com/open-telemetry/opentelemetry-collector-contrib/extension/opampcustommessages"
 	"github.com/stretchr/testify/assert"
@@ -88,7 +89,7 @@ type fakeRegistry struct {
 	component.ShutdownFunc
 
 	registeredCapability string
-	handler              *fakeHandler
+	handler              opampcustommessages.CustomCapabilityHandler
 }
 
 func (r *fakeRegistry) Register(capability string, _ ...opampcustommessages.CustomCapabilityRegisterOption) (opampcustommessages.CustomCapabilityHandler, error) {
@@ -165,6 +166,51 @@ func TestStart_OpAMPRegistersAndShutdownUnregisters(t *testing.T) {
 
 	require.NoError(t, sp.stop(context.Background()))
 	require.True(t, handler.unregistered.Load(), "handler should be unregistered on stop")
+}
+
+// pendingHandler is a CustomCapabilityHandler whose pending-send slot never
+// clears, as when the OpAMP connection is down.
+type pendingHandler struct {
+	*fakeHandler
+	pending chan struct{}
+	calls   atomic.Int64
+}
+
+func (h *pendingHandler) SendMessage(string, []byte) (chan struct{}, error) {
+	h.calls.Add(1)
+	return h.pending, types.ErrCustomMessagePending
+}
+
+// TestStop_WhileSendIsPending checks that stop returns when a snapshot report
+// is still waiting for a send slot that never frees up.
+func TestStop_WhileSendIsPending(t *testing.T) {
+	reporter := report.NewSnapshotReporter(nil)
+	defer overwriteSnapshotSet(t, reporter)()
+
+	handler := &pendingHandler{fakeHandler: newFakeHandler(), pending: make(chan struct{})}
+	extID := component.MustNewID("opamp_connection")
+	host := newHost(&fakeRegistry{handler: handler}, extID)
+
+	core, logs := observer.New(zap.ErrorLevel)
+	processorID := component.MustNewIDWithName("snapshotprocessor", "x")
+	sp := newSnapshotProcessor(zap.New(core), &Config{Enabled: true, OpAMP: extID}, processorID)
+	require.NoError(t, sp.start(context.Background(), host))
+	// Frees the goroutine if stop leaves it behind.
+	defer close(handler.pending)
+
+	request, err := yaml.Marshal(snapshotRequest{Processor: processorID, PipelineType: "logs", SessionID: "session"})
+	require.NoError(t, err)
+	handler.inbound <- &protobufs.CustomMessage{Type: snapshotRequestType, Data: request}
+	require.Eventually(t, func() bool { return handler.calls.Load() == 1 }, 5*time.Second, time.Millisecond)
+
+	ctx, cancel := context.WithTimeout(context.Background(), time.Second)
+	defer cancel()
+	require.NoError(t, sp.stop(ctx))
+
+	require.True(t, handler.unregistered.Load(), "handler should be unregistered on stop")
+	require.EqualValues(t, 1, handler.calls.Load(), "the send should not be retried after shutdown")
+	require.Equal(t, 1, logs.Len())
+	require.Equal(t, errShuttingDown.Error(), logs.All()[0].ContextMap()["error"])
 }
 
 func TestHandleSnapshotRequest_LogsRoundTrip(t *testing.T) {

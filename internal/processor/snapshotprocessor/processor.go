@@ -232,6 +232,7 @@ func (sp *snapshotProcessor) handleSnapshotRequest(cm *protobufs.CustomMessage) 
 			case <-ch:
 			case <-sp.doneChan:
 				sp.logger.Error("send snapshot report", zap.Error(errShuttingDown))
+				return
 			}
 		default:
 			sp.logger.Error("send snapshot report", zap.Error(err))
